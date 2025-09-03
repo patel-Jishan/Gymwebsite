@@ -1,0 +1,1638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Black Iron Gym - Premium Fitness Center</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #ff5e14;
+            --dark: #121212;
+            --darker: #0a0a0a;
+            --light: #f8f9fa;
+            --gray: #242424;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--dark);
+            color: var(--light);
+            overflow-x: hidden;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, var(--darker) 0%, var(--dark) 100%);
+        }
+        
+        .card {
+            background-color: var(--gray);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            background-color: #e04e10;
+            transform: translateY(-2px);
+        }
+        
+        .notification-badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: var(--primary);
+            color: white;
+            border-radius: 50%;
+            width: 22px;
+            height: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 100;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.8);
+        }
+        
+        .modal-content {
+            background-color: var(--gray);
+            margin: 5% auto;
+            padding: 20px;
+            border: 1px solid #333;
+            width: 80%;
+            max-width: 700px;
+            border-radius: 8px;
+        }
+        
+        .nav-link.active {
+            color: var(--primary);
+            border-bottom: 2px solid var(--primary);
+        }
+        
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            background-color: var(--gray);
+            min-width: 200px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+            z-index: 1;
+            border-radius: 4px;
+        }
+        
+        .dropdown:hover .dropdown-menu {
+            display: block;
+        }
+        
+        .dropdown-item {
+            color: var(--light);
+            padding: 10px 16px;
+            display: block;
+            transition: background-color 0.2s;
+        }
+        
+        .dropdown-item:hover {
+            background-color: #333;
+            color: var(--primary);
+        }
+        
+        #servicesSlider .service-item {
+            transition: all 0.3s ease;
+        }
+        
+        #servicesSlider .service-item:hover {
+            transform: scale(1.05);
+        }
+        
+        .progress-bar {
+            background-color: var(--primary);
+            height: 4px;
+            transition: width 1s ease;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+    </style>
+</head>
+<body class="gradient-bg">
+    <!-- Admin Bar (visible when admin is logged in) -->
+    <div id="adminBar" class="hidden bg-black text-white py-2 px-4 flex justify-between items-center border-b border-gray-800">
+        <span class="text-sm"><i class="fas fa-user-shield mr-2"></i> ADMIN MODE</span>
+        <button onclick="toggleAdmin()" class="text-xs bg-red-600 hover:bg-red-700 px-3 py-1 rounded">Exit Admin</button>
+    </div>
+    
+    <!-- Navigation -->
+    <nav class="bg-black text-white py-4 px-6 shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto flex justify-between items-center">
+            <div class="flex items-center">
+                <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/9c075064-e1a2-4349-be11-e19490b91072.png" alt="Black Iron Gym logo - Modern black and orange abstract dumbbell icon" class="h-10 mr-3">
+                <span class="text-xl font-bold">X-Treme Gym</span>
+            </div>
+            
+            <div class="hidden md:flex space-x-6 items-center">
+                <a href="#" class="nav-link hover:text-orange-500 transition active" data-section="home">Home</a>
+                <a href="#" class="nav-link hover:text-orange-500 transition" data-section="services">Services</a>
+                <a href="#" class="nav-link hover:text-orange-500 transition" data-section="membership">Membership</a>
+                <a href="#" class="nav-link hover:text-orange-500 transition" data-section="trainers">Trainers</a>
+                <a href="#" class="nav-link hover:text-orange-500 transition" data-section="contact">Contact</a>
+                
+                <div class="relative dropdown">
+                    <button class="flex items-center space-x-1 px-4 py-2 rounded hover:bg-gray-800 transition">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/575e07ac-eca8-4b14-9175-b56ca60b2375.png" alt="User profile picture placeholder" class="rounded-full h-8 w-8">
+                        <span>John</span>
+                        <span class="notification-badge">3</span>
+                    </button>
+                    <div class="dropdown-menu">
+                        <a href="#" class="dropdown-item" onclick="showDashboard()"><i class="fas fa-tachometer-alt mr-2"></i>Dashboard</a>
+                        <a href="#" class="dropdown-item" onclick="showNotifications()"><i class="fas fa-bell mr-2"></i>Notifications</a>
+                        <a href="#" class="dropdown-item" onclick="showProfile()"><i class="fas fa-user mr-2"></i>Profile</a>
+                        <a href="#" class="dropdown-item" onclick="logout()"><i class="fas fa-sign-out-alt mr-2"></i>Logout</a>
+                    </div>
+                </div>
+            </div>
+            
+            <button class="md:hidden text-2xl" onclick="toggleMobileMenu()">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="hidden md:hidden bg-gray-900 absolute top-full left-0 right-0 px-6 py-4 shadow-lg">
+            <a href="#" class="block py-2 hover:text-orange-500" data-section="home">Home</a>
+            <a href="#" class="block py-2 hover:text-orange-500" data-section="services">Services</a>
+            <a href="#" class="block py-2 hover:text-orange-500" data-section="membership">Membership</a>
+            <a href="#" class="block py-2 hover:text-orange-500" data-section="trainers">Trainers</a>
+            <a href="#" class="block py-2 hover:text-orange-500" data-section="contact">Contact</a>
+            <hr class="border-gray-700 my-2">
+            <a href="#" class="block py-2 hover:text-orange-500" onclick="showDashboard()"><i class="fas fa-tachometer-alt mr-2"></i>Dashboard</a>
+            <a href="#" class="block py-2 hover:text-orange-500" onclick="showNotifications()"><i class="fas fa-bell mr-2"></i>Notifications</a>
+            <a href="#" class="block py-2 hover:text-orange-500" onclick="showProfile()"><i class="fas fa-user mr-2"></i>Profile</a>
+            <a href="#" class="block py-2 hover:text-orange-500" onclick="logout()"><i class="fas fa-sign-out-alt mr-2"></i>Logout</a>
+        </div>
+    </nav>
+    
+    <main>
+        <!-- Hero Section -->
+        <section id="home" class="relative min-h-screen flex items-center justify-center bg-cover bg-center" style="background-image: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/0422ec82-58bb-44a4-8f39-4f57ee4b043c.png')">
+            <div class="container mx-auto px-6 text-center">
+                <h1 class="text-5xl md:text-7xl font-bold mb-6 animate__animated animate__fadeInDown">
+                    TRANSFORM <span class="text-orange-500">YOUR BODY</span>
+                </h1>
+                <p class="text-xl md:text-2xl mb-10 max-w-3xl mx-auto animate__animated animate__fadeIn animate__delay-1s">
+                    Join Black Iron Gym and experience premium fitness training with state-of-the-art equipment and professional trainers.
+                </p>
+                
+                <div class="flex flex-col md:flex-row justify-center gap-4 mb-16 animate__animated animate__fadeIn animate__delay-2s">
+                    <button class="btn-primary px-8 py-4 rounded-full font-bold text-lg hover:shadow-lg" onclick="scrollToSection('membership')">
+                        JOIN NOW
+                    </button>
+                    <button class="bg-transparent border-2 border-white text-white px-8 py-4 rounded-full font-bold text-lg hover:bg-white hover:text-black transition" onclick="toggleDemoVideo()">
+                        <i class="fas fa-play mr-2"></i> WATCH DEMO
+                    </button>
+                </div>
+                
+                <div class="animate__animated animate__fadeIn animate__delay-3s">
+                    <p class="text-orange-500 font-bold mb-2">SPECIAL OFFER</p>
+                    <h2 class="text-3xl mb-4">25% OFF ON ALL PLANS</h2>
+                    <p class="text-gray-300">Offer valid until December 31</p>
+                </div>
+            </div>
+            
+            <!-- Stats Section -->
+            <div class="absolute bottom-10 left-0 right-0">
+                <div class="container mx-auto px-6">
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                        <div class="card p-6 text-center rounded-lg">
+                            <h3 class="text-4xl font-bold text-orange-500 mb-2">15+</h3>
+                            <p class="text-gray-300">Years Experience</p>
+                        </div>
+                        <div class="card p-6 text-center rounded-lg">
+                            <h3 class="text-4xl font-bold text-orange-500 mb-2">4</h3>
+                            <p class="text-gray-300">Professional Trainers</p>
+                        </div>
+                        <div class="card p-6 text-center rounded-lg">
+                            <h3 class="text-4xl font-bold text-orange-500 mb-2">150+</h3>
+                            <p class="text-gray-300">Happy Members</p>
+                        </div>
+                        <div class="card p-6 text-center rounded-lg">
+                            <h3 class="text-4xl font-bold text-orange-500 mb-2">24/7</h3>
+                            <p class="text-gray-300">Facility Access</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Services Section -->
+        <section id="services" class="py-20 gradient-bg">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl md:text-5xl font-bold mb-4">OUR <span class="text-orange-500">SERVICES</span></h2>
+                    <p class="text-gray-400 max-w-2xl mx-auto">
+                        We offer a wide range of fitness services tailored to your needs and goals.
+                    </p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Fat Loss -->
+                    <div class="card rounded-lg overflow-hidden">
+                        <div class="h-48 overflow-hidden">
+                            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/2e9fcc61-b718-48ae-bd08-7df497d1b052.png" alt="Before and after fat loss transformation showing dramatic body composition change" class="w-full h-full object-cover">
+                        </div>
+                        <div class="p-6">
+                            <div class="flex items-center mb-4">
+                                <div class="w-10 h-10 rounded-full bg-orange-500 flex items-center justify-center mr-4">
+                                    <i class="fas fa-fire text-white"></i>
+                                </div>
+                                <h3 class="text-xl font-bold">FAT LOSS PROGRAM</h3>
+                            </div>
+                            <p class="text-gray-400 mb-4">
+                                Our scientifically designed fat loss program combines HIIT, nutrition planning, and lifestyle coaching for sustainable results.
+                            </p>
+                            <button class="btn-primary px-6 py-2 rounded-lg" onclick="showServiceDetails('fat-loss')">
+                                Learn More
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Weightlifting -->
+                    <div class="card rounded-lg overflow-hidden">
+                        <div class="h-48 overflow-hidden">
+                            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/2aade9ff-9a4d-4214-81b4-473fe6bdbd44.png" alt="Strong athlete lifting heavy barbell with perfect form in well-equipped gym" class="w-full h-full object-cover">
+                        </div>
+                        <div class="p-6">
+                            <div class="flex items-center mb-4">
+                                <div class="w-10 h-10 rounded-full bg-orange-500 flex items-center justify-center mr-4">
+                                    <i class="fas fa-dumbbell text-white"></i>
+                                </div>
+                                <h3 class="text-xl font-bold">WEIGHTLIFTING</h3>
+                            </div>
+                            <p class="text-gray-400 mb-4">
+                                Build strength and muscle with our professional weightlifting coaches and world-class equipment.
+                            </p>
+                            <button class="btn-primary px-6 py-2 rounded-lg" onclick="showServiceDetails('weightlifting')">
+                                Learn More
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Cardio -->
+                    <div class="card rounded-lg overflow-hidden">
+                        <div class="h-48 overflow-hidden">
+                            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/3f7bc36e-655e-4892-ba6b-b070c3ef07ed.png" alt="Group of people running on treadmills in spacious cardio section of gym" class="w-full h-full object-cover">
+                        </div>
+                        <div class="p-6">
+                            <div class="flex items-center mb-4">
+                                <div class="w-10 h-10 rounded-full bg-orange-500 flex items-center justify-center mr-4">
+                                    <i class="fas fa-heartbeat text-white"></i>
+                                </div>
+                                <h3 class="text-xl font-bold">CARDIO FITNESS</h3>
+                            </div>
+                            <p class="text-gray-400 mb-4">
+                                Improve endurance and cardiovascular health with our advanced cardio machines and group classes.
+                            </p>
+                            <button class="btn-primary px-6 py-2 rounded-lg" onclick="showServiceDetails('cardio')">
+                                Learn More
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Yoga -->
+                    <div class="card rounded-lg overflow-hidden">
+                        <div class="h-48 overflow-hidden">
+                            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/5e7f0cc3-4db2-42ef-bcab-c18fa51309e5.png" alt="Peaceful yoga studio with people practicing various poses near large windows" class="w-full h-full object-cover">
+                        </div>
+                        <div class="p-6">
+                            <div class="flex items-center mb-4">
+                                <div class="w-10 h-10 rounded-full bg-orange-500 flex items-center justify-center mr-4">
+                                    <i class="fas fa-spa text-white"></i>
+                                </div>
+                                <h3 class="text-xl font-bold">YOGA & MOBILITY</h3>
+                            </div>
+                            <p class="text-gray-400 mb-4">
+                                Enhance flexibility, mobility, and mind-body connection with our certified yoga instructors.
+                            </p>
+                            <button class="btn-primary px-6 py-2 rounded-lg" onclick="showServiceDetails('yoga')">
+                                Learn More
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Zumba -->
+                    <div class="card rounded-lg overflow-hidden">
+                        <div class="h-48 overflow-hidden">
+                            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/5d8bf36b-5fd2-4aee-8e3b-570ed548ea5a.png" alt="Energetic Zumba class with smiling women dancing in colorful workout clothes" class="w-full h-full object-cover">
+                        </div>
+                        <div class="p-6">
+                            <div class="flex items-center mb-4">
+                                <div class="w-10 h-10 rounded-full bg-orange-500 flex items-center justify-center mr-4">
+                                    <i class="fas fa-music text-white"></i>
+                                </div>
+                                <h3 class="text-xl font-bold">WOMEN'S ZUMBA</h3>
+                            </div>
+                            <p class="text-gray-400 mb-4">
+                                Fun, high-energy dance workouts designed specifically for women to burn calories and boost confidence.
+                            </p>
+                            <button class="btn-primary px-6 py-2 rounded-lg" onclick="showServiceDetails('zumba')">
+                                Learn More
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Other Services -->
+                    <div class="card rounded-lg overflow-hidden">
+                        <div class="h-48 overflow-hidden">
+                            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/6c1d296a-9f0f-419a-b796-b9f333f0c081.png" alt="Relaxing steam room with modern design and soft lighting" class="w-full h-full object-cover">
+                        </div>
+                        <div class="p-6">
+                            <div class="flex items-center mb-4">
+                                <div class="w-10 h-10 rounded-full bg-orange-500 flex items-center justify-center mr-4">
+                                    <i class="fas fa-plus text-white"></i>
+                                </div>
+                                <h3 class="text-xl font-bold">ADDITIONAL SERVICES</h3>
+                            </div>
+                            <p class="text-gray-400 mb-4">
+                                Steam bath, sauna, nutrition counseling, personal training, massage therapy, and more.
+                            </p>
+                            <button class="btn-primary px-6 py-2 rounded-lg" onclick="showServiceDetails('additional')">
+                                Learn More
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Membership Plans -->
+        <section id="membership" class="py-20 bg-black">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl md:text-5xl font-bold mb-4">MEMBERSHIP <span class="text-orange-500">PLANS</span></h2>
+                    <p class="text-gray-400 max-w-2xl mx-auto">
+                        Choose the plan that fits your goals and budget. Cancel anytime.
+                    </p>
+                    
+                    <div class="flex justify-center mt-8">
+                        <div class="inline-flex rounded-md shadow-sm">
+                            <button id="monthlyBtn" class="px-6 py-2 text-sm font-medium rounded-l-lg bg-orange-500 text-white">
+                                Monthly
+                            </button>
+                            <button id="yearlyBtn" class="px-6 py-2 text-sm font-medium rounded-r-lg bg-gray-800 text-white">
+                                Yearly (Save 15%)
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Basic Plan -->
+                    <div class="card rounded-lg p-6 transform hover:scale-105 transition duration-300">
+                        <div class="text-center mb-6">
+                            <h3 class="text-2xl font-bold mb-2">BASIC</h3>
+                            <p class="text-gray-400 mb-4">For beginners and casual trainers</p>
+                            <div class="flex justify-center items-end mb-4">
+                                <span class="text-5xl font-bold">₹1500</span>
+                                <span class="text-gray-400 ml-1">/month</span>
+                            </div>
+                        </div>
+                        
+                        <ul class="mb-8 space-y-3">
+                            <li class="flex items-center"><i class="fas fa-check text-orange-500 mr-2"></i> Gym Access (7AM-10PM)</li>
+                            <li class="flex items-center"><i class="fas fa-check text-orange-500 mr-2"></i> Free Wi-Fi</li>
+                            <li class="flex items-center"><i class="fas fa-check text-orange-500 mr-2"></i> Locker Access</li>
+                            <li class="flex items-center text-gray-500"><i class="fas fa-times text-gray-500 mr-2"></i> Group Classes</li>
+                            <li class="flex items-center text-gray-500"><i class="fas fa-times text-gray-500 mr-2"></i> Steam Room</li>
+                        </ul>
+                        
+                        <button class="w-full btn-primary py-3 rounded-lg font-bold" onclick="showPaymentOptions('basic')">
+                            GET STARTED
+                        </button>
+                    </div>
+                    
+                    <!-- Standard Plan (Most Popular) -->
+                    <div class="relative card rounded-lg p-6 transform hover:scale-105 transition duration-300 border-2 border-orange-500">
+                        <div class="absolute top-0 right-0 bg-orange-500 text-xs font-bold px-3 py-1 rounded-bl-lg rounded-tr-lg">
+                            MOST POPULAR
+                        </div>
+                        
+                        <div class="text-center mb-6">
+                            <h3 class="text-2xl font-bold mb-2">STANDARD</h3>
+                            <p class="text-gray-400 mb-4">For regular gym-goers</p>
+                            <div class="flex justify-center items-end mb-4">
+                                <span class="text-5xl font-bold">₹5000</span>
+                                <span class="text-gray-400 ml-1">/6month</span>
+                            </div>
+                        </div>
+                        
+                        <ul class="mb-8 space-y-3">
+                            <li class="flex items-center"><i class="fas fa-check text-orange-500 mr-2"></i> 24/7 Gym Access</li>
+                            <li class="flex items-center"><i class="fas fa-check text-orange-500 mr-2"></i> Unlimited Group Classes</li>
+                            <li class="flex items-center"><i class="fas fa-check text-orange-500 mr-2"></i> Locker Access</li>
+                            <li class="flex items-center"><i class="fas fa-check text-orange-500 mr-2"></i> Free Towel Service</li>
+                            <li class="flex items-center text-gray-500"><i class="fas fa-limited text-orange-500 mr-2"></i> Steam Room (4x/month)</li>
+                        </ul>
+                        
+                        <button class="w-full btn-primary py-3 rounded-lg font-bold pulse" onclick="showPaymentOptions('standard')">
+                            GET STARTED
+                        </button>
+                    </div>
+                    
+                    <!-- Premium Plan -->
+                    <div class="card rounded-lg p-6 transform hover:scale-105 transition duration-300">
+                        <div class="text-center mb-6">
+                            <h3 class="text-2xl font-bold mb-2">PREMIUM</h3>
+                            <p class="text-gray-400 mb-4">For serious fitness enthusiasts</p>
+                            <div class="flex justify-center items-end mb-4">
+                                <span class="text-5xl font-bold">₹7000</span>
+                                <span class="text-gray-400 ml-1">/year</span>
+                            </div>
+                        </div>
+                        
+                        <ul class="mb-8 space-y-3">
+                            <li class="flex items-center"><i class="fas fa-check text-orange-500 mr-2"></i> 24/7 Gym Access</li>
+                            <li class="flex items-center"><i class="fas fa-check text-orange-500 mr-2"></i> Unlimited Group Classes</li>
+                            <li class="flex items-center"><i class="fas fa-check text-orange-500 mr-2"></i> Personal Trainer Consultation</li>
+                            <li class="flex items-center"><i class="fas fa-check text-orange-500 mr-2"></i> Unlimited Steam Room</li>
+                            <li class="flex items-center"><i class="fas fa-check text-orange-500 mr-2"></i> Premium Locker</li>
+                        </ul>
+                        
+                        <button class="w-full btn-primary py-3 rounded-lg font-bold" onclick="showPaymentOptions('premium')">
+                            GET STARTED
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Couple Offers -->
+                <div class="mt-16 text-center">
+                    <h3 class="text-2xl font-bold mb-4">COUPLE & FAMILY OFFERS</h3>
+                    <p class="text-gray-400 mb-8 max-w-3xl mx-auto">
+                        Save up to 30% when you join with your partner or family members. We also offer corporate memberships for businesses.
+                    </p>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mt-6">
+                        <div class="card p-8 rounded-lg">
+                            <div class="flex items-center mb-6">
+                                <div class="w-12 h-12 rounded-full bg-orange-500 flex items-center justify-center mr-4">
+                                    <i class="fas fa-heart text-white text-xl"></i>
+                                </div>
+                                <h4 class="text-xl font-bold">COUPLE PLAN</h4>
+                            </div>
+                            <p class="text-gray-400 mb-4">
+                                Both partners get full Standard membership benefits at a discounted rate.
+                            </p>
+                            <div class="flex justify-between items-center">
+                                <span class="text-3xl font-bold text-orange-500">₹9000</span>
+                                <span class="text-gray-500 line-through">₹14000</span>
+                                <span class="bg-green-600 text-white text-xs px-3 py-1 rounded-full">SAVE 13%</span>
+                            </div>
+                            <button class="mt-6 w-full btn-primary py-3 rounded-lg font-bold" onclick="showPaymentOptions('couple')">
+                                ENROLL NOW
+                            </button>
+                        </div>
+                        
+                        <div class="card p-8 rounded-lg">
+                            <div class="flex items-center mb-6">
+                                <div class="w-12 h-12 rounded-full bg-orange-500 flex items-center justify-center mr-4">
+                                    <i class="fas fa-users text-white text-xl"></i>
+                                </div>
+                                <h4 class="text-xl font-bold">FAMILY COMBO</h4>
+                            </div>
+                            <p class="text-gray-400 mb-4">
+                                Up to 4 family members. Includes 2 adults and 2 children (ages 12-18).
+                            </p>
+                            <div class="flex justify-between items-center">
+                                <span class="text-3xl font-bold text-orange-500">₹15000</span>
+                                <span class="text-gray-500 line-through">₹25000</span>
+                                <span class="bg-green-600 text-white text-xs px-3 py-1 rounded-full">SAVE 28%</span>
+                            </div>
+                            <button class="mt-6 w-full btn-primary py-3 rounded-lg font-bold" onclick="showPaymentOptions('family')">
+                                ENROLL NOW
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Trainers Section -->
+        <section id="trainers" class="py-20 gradient-bg">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl md:text-5xl font-bold mb-4">OUR <span class="text-orange-500">TRAINERS</span></h2>
+                    <p class="text-gray-400 max-w-2xl mx-auto">
+                        Meet our team of certified professionals who will guide you on your fitness journey.
+                    </p>
+                </div>
+                
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <!-- Trainer 1 -->
+                    <div class="card rounded-lg overflow-hidden text-center">
+                        <div class="relative h-64">
+                            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/04bfb038-c034-4321-aa9d-edd5623da0c5.png" alt="Professional male bodybuilder trainer flexing in gym attire" class="w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black to-transparent opacity-80"></div>
+                            <div class="absolute inset-x-0 bottom-0 p-4">
+                                <h3 class="text-xl font-bold text-white">Rohit</h3>
+                                <p class="text-orange-500">STRENGTH TRAINING</p>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <p class="text-gray-400 mb-4">
+                                12+ years experience in strength coaching and powerlifting. Certified NASM trainer.
+                            </p>
+                            <div class="flex justify-center space-x-3">
+                                <a href="#" class="w-8 h-8 rounded-full bg-gray-700 flex items-center justify-center hover:bg-orange-500 transition">
+                                    <i class="fab fa-instagram text-white"></i>
+                                </a>
+                                <a href="#" class="w-8 h-8 rounded-full bg-gray-700 flex items-center justify-center hover:bg-orange-500 transition">
+                                    <i class="fab fa-facebook-f text-white"></i>
+                                </a>
+                                <a href="#" class="w-8 h-8 rounded-full bg-gray-700 flex items-center justify-center hover:bg-orange-500 transition">
+                                    <i class="fab fa-twitter text-white"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Trainer 2 -->
+                    <div class="card rounded-lg overflow-hidden text-center">
+                        <div class="relative h-64">
+                            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/ab092aaa-df80-4818-a76a-bcb1124e5f9a.png" alt="Female fitness instructor demonstrating kettlebell swing technique" class="w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black to-transparent opacity-80"></div>
+                            <div class="absolute inset-x-0 bottom-0 p-4">
+                                <h3 class="text-xl font-bold text-white">SARAH WILLIAMS</h3>
+                                <p class="text-orange-500">ZUMBA & CARDIO</p>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <p class="text-gray-400 mb-4">
+                                Certified Zumba instructor with 8 years experience in dance fitness and HIIT training.
+                            </p>
+                            <div class="flex justify-center space-x-3">
+                                <a href="#" class="w-8 h-8 rounded-full bg-gray-700 flex items-center justify-center hover:bg-orange-500 transition">
+                                    <i class="fab fa-instagram text-white"></i>
+                                </a>
+                                <a href="#" class="w-8 h-8 rounded-full bg-gray-700 flex items-center justify-center hover:bg-orange-500 transition">
+                                    <i class="fab fa-facebook-f text-white"></i>
+                                </a>
+                                <a href="#" class="w-8 h-8 rounded-full bg-gray-700 flex items-center justify-center hover:bg-orange-500 transition">
+                                    <i class="fab fa-twitter text-white"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Trainer 3 -->
+                    <div class="card rounded-lg overflow-hidden text-center">
+                        <div class="relative h-64">
+                            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/f523e62c-154a-445d-bd7d-eb6032f0177a.png" alt="Male yoga instructor performing advanced pose with perfect form" class="w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black to-transparent opacity-80"></div>
+                            <div class="absolute inset-x-0 bottom-0 p-4">
+                                <h3 class="text-xl font-bold text-white">Mayur</h3>
+                                <p class="text-orange-500">YOGA & MOBILITY</p>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <p class="text-gray-400 mb-4">
+                                500-hour RYT certified yoga instructor specialized in mobility and functional movement.
+                            </p>
+                            <div class="flex justify-center space-x-3">
+                                <a href="#" class="w-8 h-8 rounded-full bg-gray-700 flex items-center justify-center hover:bg-orange-500 transition">
+                                    <i class="fab fa-instagram text-white"></i>
+                                </a>
+                                <a href="#" class="w-8 h-8 rounded-full bg-gray-700 flex items-center justify-center hover:bg-orange-500 transition">
+                                    <i class="fab fa-facebook-f text-white"></i>
+                                </a>
+                                <a href="#" class="w-8 h-8 rounded-full bg-gray-700 flex items-center justify-center hover:bg-orange-500 transition">
+                                    <i class="fab fa-twitter text-white"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Trainer 4 -->
+                    <div class="card rounded-lg overflow-hidden text-center">
+                        <div class="relative h-64">
+                            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/d89544f1-0a9f-4fff-a34e-19cb71aca01c.png" alt="Female nutritionist trainer holding healthy meal prep containers" class="w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black to-transparent opacity-80"></div>
+                            <div class="absolute inset-x-0 bottom-0 p-4">
+                                <h3 class="text-xl font-bold text-white">LISA CHEN</h3>
+                                <p class="text-orange-500">NUTRITION & FAT LOSS</p>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <p class="text-gray-400 mb-4">
+                                Registered dietitian specializing in sports nutrition and sustainable fat loss programs.
+                            </p>
+                            <div class="flex justify-center space-x-3">
+                                <a href="#" class="w-8 h-8 rounded-full bg-gray-700 flex items-center justify-center hover:bg-orange-500 transition">
+                                    <i class="fab fa-instagram text-white"></i>
+                                </a>
+                                <a href="#" class="w-8 h-8 rounded-full bg-gray-700 flex items-center justify-center hover:bg-orange-500 transition">
+                                    <i class="fab fa-facebook-f text-white"></i>
+                                </a>
+                                <a href="#" class="w-8 h-8 rounded-full bg-gray-700 flex items-center justify-center hover:bg-orange-500 transition">
+                                    <i class="fab fa-twitter text-white"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Contact Section -->
+        <section id="contact" class="py-20 bg-black">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl md:text-5xl font-bold mb-4">CONTACT <span class="text-orange-500">US</span></h2>
+                    <p class="text-gray-400 max-w-2xl mx-auto">
+                        Have questions? Want to schedule a tour? We're here to help you get started.
+                    </p>
+                </div>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                    <div>
+                        <form id="contactForm" class="space-y-6">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div>
+                                    <label for="name" class="block text-gray-400 mb-2">Your Name</label>
+                                    <input type="text" id="name" class="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-orange-500" required>
+                                </div>
+                                <div>
+                                    <label for="email" class="block text-gray-400 mb-2">Email Address</label>
+                                    <input type="email" id="email" class="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-orange-500" required>
+                                </div>
+                            </div>
+                            <div>
+                                <label for="subject" class="block text-gray-400 mb-2">Subject</label>
+                                <input type="text" id="subject" class="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-orange-500" required>
+                            </div>
+                            <div>
+                                <label for="message" class="block text-gray-400 mb-2">Message</label>
+                                <textarea id="message" rows="5" class="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-orange-500" required></textarea>
+                            </div>
+                            <button type="submit" class="btn-primary px-8 py-3 rounded-lg font-bold">
+                                SEND MESSAGE
+                            </button>
+                        </form>
+                    </div>
+                    
+                    <div class="space-y-8">
+                        <div class="card p-6 rounded-lg">
+                            <h3 class="text-xl font-bold mb-4">VISIT US</h3>
+                            <div class="flex items-start mb-4">
+                                <i class="fas fa-map-marker-alt text-orange-500 mr-4 mt-1"></i>
+                                <p class="text-gray-400">3rd floor,Samrajya complex<br>Zadeshwar rd, Jyotinagar Bharuch</p>
+                            </div>
+                            <div class="h-64 overflow-hidden rounded-lg">
+                                <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/68db28c2-1310-4852-8a78-c4a7f31e8ebe.png" alt="Front exterior view of Black Iron Gym with modern glass facade and workout equipment visible inside" class="w-full h-full object-cover">
+                            </div>
+                        </div>
+                        
+                        <div class="card p-6 rounded-lg">
+                            <h3 class="text-xl font-bold mb-4">CONTACT INFO</h3>
+                            <div class="space-y-4">
+                                <div class="flex items-center">
+                                    <i class="fas fa-phone text-orange-500 mr-4"></i>
+                                    <p class="text-gray-400">+1 (555) 123-4567</p>
+                                </div>
+                                <div class="flex items-center">
+                                    <i class="fas fa-envelope text-orange-500 mr-4"></i>
+                                    <p class="text-gray-400">info@blackirongym.com</p>
+                                </div>
+                                <div class="flex items-center">
+                                    <i class="fas fa-clock text-orange-500 mr-4"></i>
+                                    <p class="text-gray-400">Open 24/7</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="card p-6 rounded-lg">
+                            <h3 class="text-xl font-bold mb-4">SOCIAL MEDIA</h3>
+                            <div class="flex space-x-4">
+                                <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-orange-500 transition">
+                                    <i class="fab fa-facebook-f text-white"></i>
+                                </a>
+                                <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-orange-500 transition">
+                                    <i class="fab fa-twitter text-white"></i>
+                                </a>
+                                <a href="https://www.instagram.com/xtreme_gym_bharuch?igsh=MXNhN3MyMHc5czJpaw==" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-orange-500 transition">
+                                    <i class="fab fa-instagram text-white"></i>
+                                </a>
+                                <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-orange-500 transition">
+                                    <i class="fab fa-youtube text-white"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <!-- Footer -->
+    <footer class="gradient-bg py-12 border-t border-gray-800">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12">
+                <div>
+                    <div class="flex items-center mb-6">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/a8b6f8a3-9c1f-457d-86d8-5155e7efabad.png" alt="Black Iron Gym small logo mark" class="h-8 mr-3">
+                        <span class="text-xl font-bold">BLACK IRON GYM</span>
+                    </div>
+                    <p class="text-gray-400 mb-6">
+                        Premium fitness facility dedicated to helping you achieve your health and wellness goals.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-8 h-8 rounded-full bg-gray-700 flex items-center justify-center hover:bg-orange-500 transition">
+                            <i class="fab fa-facebook-f text-white"></i>
+                        </a>
+                        <a href="#" class="w-8 h-8 rounded-full bg-gray-700 flex items-center justify-center hover:bg-orange-500 transition">
+                            <i class="fab fa-twitter text-white"></i>
+                        </a>
+                        <a href="#" class="w-8 h-8 rounded-full bg-gray-700 flex items-center justify-center hover:bg-orange-500 transition">
+                            <i class="fab fa-instagram text-white"></i>
+                        </a>
+                        <a href="#" class="w-8 h-8 rounded-full bg-gray-700 flex items-center justify-center hover:bg-orange-500 transition">
+                            <i class="fab fa-youtube text-white"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-bold mb-6">LINKS</h3>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-gray-400 hover:text-orange-500 transition">Home</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-orange-500 transition">About Us</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-orange-500 transition">Services</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-orange-500 transition">Trainers</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-orange-500 transition">Plans</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-bold mb-6">SERVICES</h3>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-gray-400 hover:text-orange-500 transition">Fat Loss</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-orange-500 transition">Weightlifting</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-orange-500 transition">Cardio</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-orange-500 transition">Yoga</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-orange-500 transition">Zumba</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-bold mb-6">NEWSLETTER</h3>
+                    <p class="text-gray-400 mb-4">
+                        Subscribe to our newsletter for fitness tips, special offers, and gym updates.
+                    </p>
+                    <form class="flex">
+                        <input type="email" placeholder="Your Email" class="bg-gray-800 border border-gray-700 rounded-l-lg px-4 py-2 w-full focus:outline-none focus:ring-2 focus:ring-orange-500">
+                        <button class="bg-orange-500 text-white px-4 py-2 rounded-r-lg hover:bg-orange-600 transition">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-400 text-sm mb-4 md:mb-0">
+                    © 2023 Black Iron Gym. All rights reserved.
+                </p>
+                <div class="flex space-x-6">
+                    <a href="#" class="text-gray-400 hover:text-orange-500 text-sm transition">Privacy Policy</a>
+                    <a href="#" class="text-gray-400 hover:text-orange-500 text-sm transition">Terms of Service</a>
+                    <a href="#" class="text-gray-400 hover:text-orange-500 text-sm transition">FAQ</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- Demo Video Modal -->
+    <div id="demoVideoModal" class="modal">
+        <div class="modal-content">
+            <span class="float-right text-2xl cursor-pointer" onclick="toggleDemoVideo()">&times;</span>
+            <div class="mt-6">
+                <div class="aspect-w-16 aspect-h-9">
+                    <iframe class="w-full h-96" src="https://www.youtube.com/embed/" title="Gym tour video" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Membership Payment Modal -->
+    <div id="paymentModal" class="modal">
+        <div class="modal-content max-w-2xl">
+            <span class="float-right text-2xl cursor-pointer" onclick="closePaymentModal()">&times;</span>
+            <div class="mt-6">
+                <h3 class="text-2xl font-bold mb-6" id="paymentPlanTitle">MEMBERSHIP ENROLLMENT</h3>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div>
+                        <h4 class="text-lg font-bold mb-4">SELECT PAYMENT METHOD</h4>
+                        <div class="space-y-3">
+                            <div class="flex items-center p-4 border border-gray-700 rounded-lg cursor-pointer hover:border-orange-500">
+                                <input type="radio" id="creditCard" name="paymentMethod" class="h-5 w-5 text-orange-500" checked>
+                                <label for="creditCard" class="ml-3 flex-1 cursor-pointer">
+                                    <span class="block font-medium">Credit/Debit Card</span>
+                                </label>
+                                <div class="flex space-x-2">
+                                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/24c306f4-2d51-49c3-988a-b7fb61a7dd34.png" alt="Visa card icon" class="h-5">
+                                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/efbb5e17-d705-4039-ba75-d8a64030647e.png" alt="Mastercard icon" class="h-5">
+                                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/bd0eff1e-5e43-40db-8429-872de86c8dbe.png" alt="American Express icon" class="h-5">
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center p-4 border border-gray-700 rounded-lg cursor-pointer hover:border-orange-500">
+                                <input type="radio" id="paypal" name="paymentMethod" class="h-5 w-5 text-orange-500">
+                                <label for="paypal" class="ml-3 flex-1 cursor-pointer">
+                                    <span class="block font-medium">PayPal</span>
+                                </label>
+                                <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/c76e2172-083a-40f1-ae6b-b26177408661.png" alt="PayPal logo" class="h-6">
+                            </div>
+                            
+                            <div class="flex items-center p-4 border border-gray-700 rounded-lg cursor-pointer hover:border-orange-500">
+                                <input type="radio" id="bankTransfer" name="paymentMethod" class="h-5 w-5 text-orange-500">
+                                <label for="bankTransfer" class="ml-3 flex-1 cursor-pointer">
+                                    <span class="block font-medium">Bank Transfer</span>
+                                </label>
+                                <i class="fas fa-university text-gray-400 ml-2"></i>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-6">
+                            <h4 class="text-lg font-bold mb-4">PAYMENT SCHEDULE</h4>
+                            <div class="space-y-3">
+                                <div class="flex items-center p-3 bg-gray-800 rounded-lg">
+                                    <input type="radio" id="monthlyPayment" name="paymentSchedule" class="h-5 w-5 text-orange-500" checked>
+                                    <label for="monthlyPayment" class="ml-3 flex-1 cursor-pointer">
+                                        <span class="block font-medium">Monthly</span>
+                                        <span class="block text-sm text-gray-400">Billed every month</span>
+                                    </label>
+                                </div>
+                                <div class="flex items-center p-3 bg-gray-800 rounded-lg">
+                                    <input type="radio" id="annualPayment" name="paymentSchedule" class="h-5 w-5 text-orange-500">
+                                    <label for="annualPayment" class="ml-3 flex-1 cursor-pointer">
+                                        <span class="block font-medium">Annual (Save 15%)</span>
+                                        <span class="block text-sm text-gray-400">Billed once yearly</span>
+                                    </label>
+                                    <span class="bg-green-600 text-white text-xs px-2 py-1 rounded-full ml-3">SAVE</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <h4 class="text-lg font-bold mb-4">ORDER SUMMARY</h4>
+                        <div class="bg-gray-800 p-4 rounded-lg mb-4">
+                            <div class="flex justify-between mb-1">
+                                <span id="planName" class="text-gray-300">Standard Membership</span>
+                                <span id="planPrice" class="font-bold">$49.00</span>
+                            </div>
+                            <div class="flex justify-between text-sm text-gray-400">
+                                <span>Fees & Taxes</span>
+                                <span>$4.90</span>
+                            </div>
+                            <hr class="border-gray-700 my-3">
+                            <div class="flex justify-between font-bold">
+                                <span>Total</span>
+                                <span id="totalAmount">$53.90</span>
+                            </div>
+                        </div>
+                        
+                        <div id="creditCardForm" class="space-y-4">
+                            <div>
+                                <label for="cardNumber" class="block text-sm text-gray-400 mb-1">Card Number</label>
+                                <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" class="w-full bg-gray-700 border border-gray-600 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-orange-500">
+                            </div>
+                            
+                            <div class="grid grid-cols-2 gap-4">
+                                <div>
+                                    <label for="expiryDate" class="block text-sm text-gray-400 mb-1">Expiry Date</label>
+                                    <input type="text" id="expiryDate" placeholder="MM/YY" class="w-full bg-gray-700 border border-gray-600 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-orange-500">
+                                </div>
+                                <div>
+                                    <label for="cvv" class="block text-sm text-gray-400 mb-1">CVV</label>
+                                    <input type="text" id="cvv" placeholder="123" class="w-full bg-gray-700 border border-gray-600 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-orange-500">
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <label for="nameOnCard" class="block text-sm text-gray-400 mb-1">Name on Card</label>
+                                <input type="text" id="nameOnCard" placeholder="John Doe" class="w-full bg-gray-700 border border-gray-600 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-orange-500">
+                            </div>
+                        </div>
+                        
+                        <button class="w-full btn-primary py-3 rounded-lg font-bold mt-6" onclick="processPayment()">
+                            COMPLETE PAYMENT
+                        </button>
+                        
+                        <p class="text-xs text-gray-500 mt-4">
+                            By completing your purchase, you agree to our Terms of Service and Privacy Policy.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Admin Dashboard Modal -->
+    <div id="adminDashboard" class="modal">
+        <div class="modal-content max-w-6xl">
+            <span class="float-right text-2xl cursor-pointer" onclick="closeDashboard()">&times;</span>
+            <div class="mt-6">
+                <h3 class="text-2xl font-bold mb-6">ADMIN DASHBOARD</h3>
+                
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+                    <div class="card p-4 rounded-lg">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-gray-400">Total Members</p>
+                                <h4 class="text-2xl font-bold">823</h4>
+                            </div>
+                            <div class="w-12 h-12 rounded-full bg-orange-500 bg-opacity-20 flex items-center justify-center">
+                                <i class="fas fa-users text-orange-500"></i>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="card p-4 rounded-lg">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-gray-400">Pending Payments</p>
+                                <h4 class="text-2xl font-bold">12</h4>
+                            </div>
+                            <div class="w-12 h-12 rounded-full bg-red-500 bg-opacity-20 flex items-center justify-center">
+                                <i class="fas fa-exclamation-triangle text-red-500"></i>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="card p-4 rounded-lg">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-gray-400">Monthly Revenue</p>
+                                <h4 class="text-2xl font-bold">$24,570</h4>
+                            </div>
+                            <div class="w-12 h-12 rounded-full bg-green-500 bg-opacity-20 flex items-center justify-center">
+                                <i class="fas fa-dollar-sign text-green-500"></i>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="card p-4 rounded-lg">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-gray-400">Active Trainers</p>
+                                <h4 class="text-2xl font-bold">23</h4>
+                            </div>
+                            <div class="w-12 h-12 rounded-full bg-blue-500 bg-opacity-20 flex items-center justify-center">
+                                <i class="fas fa-dumbbell text-blue-500"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flex items-center justify-between mb-6">
+                    <h4 class="text-xl font-bold">MEMBERSHIP MANAGEMENT</h4>
+                    <button class="btn-primary px-4 py-2 rounded-lg" onclick="showAddMemberForm()">
+                        <i class="fas fa-plus mr-2"></i> Add Member
+                    </button>
+                </div>
+                
+                <div class="overflow-x-auto">
+                    <table class="w-full">
+                        <thead>
+                            <tr class="border-b border-gray-700">
+                                <th class="text-left py-3 px-4">Member ID</th>
+                                <th class="text-left py-3 px-4">Name</th>
+                                <th class="text-left py-3 px-4">Plan</th>
+                                <th class="text-left py-3 px-4">Start Date</th>
+                                <th class="text-left py-3 px-4">Next Payment</th>
+                                <th class="text-left py-3 px-4">Status</th>
+                                <th class="text-left py-3 px-4">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="border-b border-gray-700 hover:bg-gray-800">
+                                <td class="py-3 px-4">MEM12345</td>
+                                <td class="py-3 px-4">John Smith</td>
+                                <td class="py-3 px-4">Premium</td>
+                                <td class="py-3 px-4">2023-10-15</td>
+                                <td class="py-3 px-4">2023-11-15</td>
+                                <td class="py-3 px-4"><span class="bg-green-600 text-white text-xs px-2 py-1 rounded-full">Active</span></td>
+                                <td class="py-3 px-4">
+                                    <button class="text-blue-400 hover:text-blue-300 mr-3" onclick="editMember('MEM12345')">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                    <button class="text-red-400 hover:text-red-300" onclick="deleteMember('MEM12345')">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr class="border-b border-gray-700 hover:bg-gray-800">
+                                <td class="py-3 px-4">MEM12346</td>
+                                <td class="py-3 px-4">Sarah Johnson</td>
+                                <td class="py-3 px-4">Standard</td>
+                                <td class="py-3 px-4">2023-09-01</td>
+                                <td class="py-3 px-4">2023-11-01</td>
+                                <td class="py-3 px-4"><span class="bg-green-600 text-white text-xs px-2 py-1 rounded-full">Active</span></td>
+                                <td class="py-3 px-4">
+                                    <button class="text-blue-400 hover:text-blue-300 mr-3" onclick="editMember('MEM12346')">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                    <button class="text-red-400 hover:text-red-300" onclick="deleteMember('MEM12346')">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr class="border-b border-gray-700 hover:bg-gray-800">
+                                <td class="py-3 px-4">MEM12347</td>
+                                <td class="py-3 px-4">Michael Brown</td>
+                                <td class="py-3 px-4">Basic</td>
+                                <td class="py-3 px-4">2023-10-28</td>
+                                <td class="py-3 px-4">2023-11-28</td>
+                                <td class="py-3 px-4"><span class="bg-yellow-600 text-white text-xs px-2 py-1 rounded-full">Pending</span></td>
+                                <td class="py-3 px-4">
+                                    <button class="text-blue-400 hover:text-blue-300 mr-3" onclick="editMember('MEM12347')">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                    <button class="text-red-400 hover:text-red-300" onclick="deleteMember('MEM12347')">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr class="border-b border-gray-700 hover:bg-gray-800">
+                                <td class="py-3 px-4">MEM12348</td>
+                                <td class="py-3 px-4">Emma Davis</td>
+                                <td class="py-3 px-4">Couple Plan</td>
+                                <td class="py-3 px-4">2023-09-15</td>
+                                <td class="py-3 px-4">2023-11-15</td>
+                                <td class="py-3 px-4"><span class="bg-green-600 text-white text-xs px-2 py-1 rounded-full">Active</span></td>
+                                <td class="py-3 px-4">
+                                    <button class="text-blue-400 hover:text-blue-300 mr-3" onclick="editMember('MEM12348')">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                    <button class="text-red-400 hover:text-red-300" onclick="deleteMember('MEM12348')">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr class="border-b border-gray-700 hover:bg-gray-800">
+                                <td class="py-3 px-4">MEM12349</td>
+                                <td class="py-3 px-4">Daniel Wilson</td>
+                                <td class="py-3 px-4">Premium</td>
+                                <td class="py-3 px-4">2023-08-10</td>
+                                <td class="py-3 px-4">2023-11-10</td>
+                                <td class="py-3 px-4"><span class="bg-red-600 text-white text-xs px-2 py-1 rounded-full">Overdue</span></td>
+                                <td class="py-3 px-4">
+                                    <button class="text-blue-400 hover:text-blue-300 mr-3" onclick="editMember('MEM12349')">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                    <button class="text-red-400 hover:text-red-300" onclick="deleteMember('MEM12349')">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="mt-8">
+                    <h4 class="text-xl font-bold mb-6">UPCOMING PAYMENT NOTIFICATIONS</h4>
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between p-4 bg-gray-800 rounded-lg">
+                            <div>
+                                <p class="font-medium">Emma Davis</p>
+                                <p class="text-sm text-gray-400">Standard Membership - $49.00</p>
+                            </div>
+                            <div>
+                                <p class="text-orange-500 font-medium">Due in 5 days</p>
+                                <p class="text-sm text-gray-400">Nov 15, 2023</p>
+                            </div>
+                            <button class="bg-orange-500 hover:bg-orange-600 text-white px-4 py-2 rounded-lg text-sm">
+                                Send Reminder
+                            </button>
+                        </div>
+                        <div class="flex items-center justify-between p-4 bg-gray-800 rounded-lg">
+                            <div>
+                                <p class="font-medium">Michael Brown</p>
+                                <p class="text-sm text-gray-400">Basic Membership - $29.00</p>
+                            </div>
+                            <div>
+                                <p class="text-orange-500 font-medium">Due Tomorrow</p>
+                                <p class="text-sm text-gray-400">Nov 1, 2023</p>
+                            </div>
+                            <button class="bg-orange-500 hover:bg-orange-600 text-white px-4 py-2 rounded-lg text-sm">
+                                Send Reminder
+                            </button>
+                        </div>
+                        <div class="flex items-center justify-between p-4 bg-gray-800 rounded-lg">
+                            <div>
+                                <p class="font-medium">Lisa Chen</p>
+                                <p class="text-sm text-gray-400">Couple Plan - $85.00</p>
+                            </div>
+                            <div>
+                                <p class="text-orange-500 font-medium">Due Today</p>
+                                <p class="text-sm text-gray-400">Oct 31, 2023</p>
+                            </div>
+                            <button class="bg-orange-500 hover:bg-orange-600 text-white px-4 py-2 rounded-lg text-sm">
+                                Send Reminder
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Add/Edit Member Form Modal -->
+    <div id="memberFormModal" class="modal">
+        <div class="modal-content max-w-2xl">
+            <span class="float-right text-2xl cursor-pointer" onclick="closeMemberForm()">&times;</span>
+            <div class="mt-6">
+                <h3 class="text-2xl font-bold mb-6" id="memberFormTitle">ADD NEW MEMBER</h3>
+                
+                <form id="memberForm" class="space-y-4">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label for="memberFirstName" class="block text-gray-400 mb-2">First Name</label>
+                            <input type="text" id="memberFirstName" class="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-orange-500" required>
+                        </div>
+                        <div>
+                            <label for="memberLastName" class="block text-gray-400 mb-2">Last Name</label>
+                            <input type="text" id="memberLastName" class="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-orange-500" required>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <label for="memberEmail" class="block text-gray-400 mb-2">Email</label>
+                        <input type="email" id="memberEmail" class="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-orange-500" required>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label for="memberPhone" class="block text-gray-400 mb-2">Phone Number</label>
+                            <input type="tel" id="memberPhone" class="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-orange-500">
+                        </div>
+                        <div>
+                            <label for="memberJoinDate" class="block text-gray-400 mb-2">Join Date</label>
+                            <input type="date" id="memberJoinDate" class="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-orange-500" required>
+                        </div>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label for="memberPlan" class="block text-gray-400 mb-2">Membership Plan</label>
+                            <select id="memberPlan" class="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-orange-500" required>
+                                <option value="">Select Plan</option>
+                                <option value="basic">Basic</option>
+                                <option value="standard">Standard</option>
+                                <option value="premium">Premium</option>
+                                <option value="couple">Couple Plan</option>
+                                <option value="family">Family Combo</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="memberPaymentType" class="block text-gray-400 mb-2">Payment Schedule</label>
+                            <select id="memberPaymentType" class="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-orange-500" required>
+                                <option value="">Select Payment</option>
+                                <option value="monthly">Monthly</option>
+                                <option value="quarterly">Quarterly (Save 5%)</option>
+                                <option value="annual">Annual (Save 15%)</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <label for="memberNotes" class="block text-gray-400 mb-2">Notes</label>
+                        <textarea id="memberNotes" rows="3" class="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-orange-500"></textarea>
+                    </div>
+                    
+                    <div class="flex justify-end space-x-6 pt-4">
+                        <button type="button" class="bg-gray-700 hover:bg-gray-600 text-white px-6 py-2 rounded-lg" onclick="closeMemberForm()">
+                            Cancel
+                        </button>
+                        <button type="submit" class="btn-primary px-6 py-2 rounded-lg">
+                            Save Member
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Notification Modal -->
+    <div id="notificationModal" class="modal">
+        <div class="modal-content max-w-md">
+            <span class="float-right text-2xl cursor-pointer" onclick="closeNotificationModal()">&times;</span>
+            <div class="mt-6">
+                <h3 class="text-2xl font-bold mb-6">NOTIFICATIONS <span class="notification-badge">3</span></h3>
+                
+                <div class="space-y-4 max-h-96 overflow-y-auto">
+                    <div class="flex items-start p-4 hover:bg-gray-800 rounded-lg transition cursor-pointer">
+                        <div class="w-10 h-10 rounded-full bg-orange-500 flex items-center justify-center flex-shrink-0 mr-4">
+                            <i class="fas fa-bell text-white"></i>
+                        </div>
+                        <div>
+                            <p class="font-medium">Payment Reminder</p>
+                            <p class="text-sm text-gray-400">Your next payment of $49.00 is due in 5 days.</p>
+                            <p class="text-xs text-gray-500 mt-1">3 days ago</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-start p-4 hover:bg-gray-800 rounded-lg transition cursor-pointer">
+                        <div class="w-10 h-10 rounded-full bg-blue-500 flex items-center justify-center flex-shrink-0 mr-4">
+                            <i class="fas fa-dumbbell text-white"></i>
+                        </div>
+                        <div>
+                            <p class="font-medium">New Class Added</p>
+                            <p class="text-sm text-gray-400">Check out our new Power Yoga class every Tuesday at 7 PM.</p>
+                            <p class="text-xs text-gray-500 mt-1">1 week ago</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-start p-4 hover:bg-gray-800 rounded-lg transition cursor-pointer">
+                        <div class="w-10 h-10 rounded-full bg-green-500 flex items-center justify-center flex-shrink-0 mr-4">
+                            <i class="fas fa-gift text-white"></i>
+                        </div>
+                        <div>
+                            <p class="font-medium">Special Offer</p>
+                            <p class="text-sm text-gray-400">Get 20% off personal training sessions this month only.</p>
+                            <p class="text-xs text-gray-500 mt-1">2 weeks ago</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Profile Modal -->
+    <div id="profileModal" class="modal">
+        <div class="modal-content max-w-2xl">
+            <span class="float-right text-2xl cursor-pointer" onclick="closeProfileModal()">&times;</span>
+            <div class="mt-6">
+                <h3 class="text-2xl font-bold mb-6">MY PROFILE</h3>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="md:col-span-1 flex flex-col items-center">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/3436ff7f-bf0d-4ddf-9669-b6541fdca8e7.png" alt="User profile picture showing a smiling fitness enthusiast" class="w-32 h-32 rounded-full mb-4 object-cover">
+                        <button class="text-orange-500 text-sm">Change Photo</button>
+                        
+                        <div class="mt-8 w-full">
+                            <h4 class="font-bold mb-4">MEMBERSHIP INFO</h4>
+                            <div class="bg-gray-800 p-4 rounded-lg">
+                                <p class="font-medium">Standard Plan</p>
+                                <p class="text-sm text-gray-400 mb-2">Billed Monthly: $49.00</p>
+                                <p class="text-sm">Next Payment: <span class="text-orange-500">Nov 15, 2023</span></p>
+                            </div>
+                            <div class="mt-4">
+                                <div class="flex justify-between text-sm mb-1">
+                                    <span>Trainer:</span>
+                                    <span class="font-medium">Michael Johnson</span>
+                                </div>
+                                <div class="flex justify-between text-sm">
+                                    <span>Member Since:</span>
+                                    <span>Jun 12, 2022</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="md:col-span-2">
+                        <form id="profileForm" class="space-y-4">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div>
+                                    <label for="profileFirstName" class="block text-gray-400 mb-2">First Name</label>
+                                    <input type="text" id="profileFirstName" value="John" class="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-orange-500">
+                                </div>
+                                <div>
+                                    <label for="profileLastName" class="block text-gray-400 mb-2">Last Name</label>
+                                    <input type="text" id="profileLastName" value="Doe" class="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-orange-500">
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <label for="profileEmail" class="block text-gray-400 mb-2">Email</label>
+                                <input type="email" id="profileEmail" value="john.doe@example.com" class="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-orange-500">
+                            </div>
+                            
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div>
+                                    <label for="profilePhone" class="block text-gray-400 mb-2">Phone Number</label>
+                                    <input type="tel" id="profilePhone" value="+1 (555) 123-4567" class="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-orange-500">
+                                </div>
+                                <div>
+                                    <label for="profileBirthday" class="block text-gray-400 mb-2">Date of Birth</label>
+                                    <input type="date" id="profileBirthday" class="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-orange-500">
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <label for="profileAddress" class="block text-gray-400 mb-2">Address</label>
+                                <textarea id="profileAddress" rows="2" class="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-orange-500"></textarea>
+                            </div>
+                            
+                            <div>
+                                <label for="profileGoals" class="block text-gray-400 mb-2">Fitness Goals</label>
+                                <textarea id="profileGoals" rows="3" class="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-orange-500">Build muscle and improve strength</textarea>
+                            </div>
+                            
+                            <div class="flex justify-end space-x-6 pt-4">
+                                <button type="button" class="bg-gray-700 hover:bg-gray-600 text-white px-6 py-2 rounded-lg">
+                                    Cancel
+                                </button>
+                                <button type="submit" class="btn-primary px-6 py-2 rounded-lg">
+                                    Save Changes
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Success Modal -->
+    <div id="successModal" class="modal">
+        <div class="modal-content max-w-sm text-center">
+            <div class="rounded-full w-20 h-20 bg-green-500 flex items-center justify-center mx-auto mb-6">
+                <i class="fas fa-check text-white text-3xl"></i>
+            </div>
+            <h3 class="text-2xl font-bold mb-2">SUCCESS!</h3>
+            <p id="successMessage" class="text-gray-400 mb-6">Your payment has been processed successfully.</p>
+            <button onclick="closeSuccessModal()" class="btn-primary px-8 py-3 rounded-lg font-bold mx-auto">
+                Continue
+            </button>
+        </div>
+    </div>
+    
+    <script>
+        // Navigation
+        function scrollToSection(sectionId) {
+            document.getElementById(sectionId).scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        // Modal Toggles
+        function toggleDemoVideo() {
+            const modal = document.getElementById('demoVideoModal');
+            modal.style.display = modal.style.display === 'block' ? 'none' : 'block';
+        }
+        
+        function showPaymentOptions(plan) {
+            const modal = document.getElementById('paymentModal');
+            const title = document.getElementById('paymentPlanTitle');
+            const planName = document.getElementById('planName');
+            const planPrice = document.getElementById('planPrice');
+            const totalAmount = document.getElementById('totalAmount');
+            
+            let planTitle, price, total;
+            
+            switch(plan) {
+                case 'basic':
+                    planTitle = "Basic Membership";
+                    price = "$29.00";
+                    total = "$32.90";
+                    break;
+                case 'standard':
+                    planTitle = "Standard Membership";
+                    price = "$49.00";
+                    total = "$53.90";
+                    break;
+                case 'premium':
+                    planTitle = "Premium Membership";
+                    price = "$79.00";
+                    total = "$85.90";
+                    break;
+                case 'couple':
+                    planTitle = "Couple Plan";
+                    price = "$85.00";
+                    total = "$92.65";
+                    break;
+                case 'family':
+                    planTitle = "Family Combo";
+                    price = "$129.00";
+                    total = "$139.90";
+                    break;
+                default:
+                    planTitle = "Membership";
+                    price = "$0.00";
+                    total = "$0.00";
+            }
+            
+            title.textContent = planTitle.toUpperCase() + " ENROLLMENT";
+            planName.textContent = planTitle;
+            planPrice.textContent = price;
+            totalAmount.textContent = total;
+            
+            modal.style.display = 'block';
+        }
+        
+        function closePaymentModal() {
+            document.getElementById('paymentModal').style.display = 'none';
+        }
+        
+        function processPayment() {
+            closePaymentModal();
+            setTimeout(() => {
+                document.getElementById('successMessage').textContent = "Your membership has been processed successfully.";
+                document.getElementById('successModal').style.display = 'block';
+            }, 300);
+        }
+        
+        function closeSuccessModal() {
+            document.getElementById('successModal').style.display = 'none';
+        }
+        
+        // Admin Dashboard
+        let isAdmin = false;
+        
+        function toggleAdmin() {
+            isAdmin = !isAdmin;
+            document.getElementById('adminBar').classList.toggle('hidden');
+            
+            if (!isAdmin) {
+                document.getElementById('adminDashboard').style.display = 'none';
+            }
+        }
+        
+        function showDashboard() {
+            document.getElementById('adminDashboard').style.display = 'block';
+        }
+        
+        function closeDashboard() {
+            document.getElementById('adminDashboard').style.display = 'none';
+        }
+        
+        function showAddMemberForm() {
+            document.getElementById('memberFormTitle').textContent = "ADD NEW MEMBER";
+            document.getElementById('memberFormModal').style.display = 'block';
+            document.getElementById('memberForm').reset();
+        }
+        
+        function editMember(memberId) {
+            // In a real app, we'd fetch member data based on ID
+            document.getElementById('memberFormTitle').textContent = "EDIT MEMBER " + memberId;
+            document.getElementById('memberFormModal').style.display = 'block';
+            
+            // Sample data for demo
+            document.getElementById('memberFirstName').value = "John";
+            document.getElementById('memberLastName').value = "Smith";
+            document.getElementById('memberEmail').value = "john.smith@example.com";
+            document.getElementById('memberPhone').value = "+1 (555) 123-4567";
+            document.getElementById('memberPlan').value = "premium";
+            document.getElementById('memberPaymentType').value = "monthly";
+        }
+        
+        function deleteMember(memberId) {
+            if (confirm("Are you sure you want to delete member " + memberId + "?")) {
+                alert("Member " + memberId + " has been deleted.");
+                // In a real app, would send DELETE request to server
+            }
+        }
+        
+        function closeMemberForm() {
+            document.getElementById('memberFormModal').style.display = 'none';
+        }
+        
+        // Member functions
+        function showNotifications() {
+            document.getElementById('notificationModal').style.display = 'block';
+        }
+        
+        function closeNotificationModal() {
+            document.getElementById('notificationModal').style.display = 'none';
+        }
+        
+        function showProfile() {
+            document.getElementById('profileModal').style.display = 'block';
+        }
+        
+        function closeProfileModal() {
+            document.getElementById('profileModal').style.display = 'none';
+        }
+        
+        function logout() {
+            if (confirm("Are you sure you want to log out?")) {
+                alert("You have been logged out.");
+                window.location.href = "#";
+            }
+        }
+        
+        // Service details
+        function showServiceDetails(service) {
+            let title = "", description = "";
+            
+            switch(service) {
+                case 'fat-loss':
+                    title = "FAT LOSS PROGRAM";
+                    description = "Our comprehensive fat loss program combines high-intensity interval training (HIIT), metabolic conditioning, and personalized nutrition planning to help you shed unwanted body fat while preserving muscle mass. The program includes weekly progress tracking, body composition analysis, and regular consultations with our nutrition experts to ensure you're on the right path to sustainable weight management.";
+                    break;
+                case 'weightlifting':
+                    title = "WEIGHTLIFTING TRAINING";
+                    description = "Build raw strength and increase muscle mass with our structured weightlifting programs. Whether you're a beginner learning the basics or an experienced lifter looking to break plateaus, our certified strength coaches will guide you through proper technique and programming. Access to premium barbells, power racks, and specialty equipment ensures you have everything needed for serious strength gains.";
+                    break;
+                case 'cardio':
+                    title = "CARDIO FITNESS";
+                    description = "Improve your cardiovascular endurance with our state-of-the-art cardio equipment including treadmills, ellipticals, rowers, and assault bikes. Our programmed cardio sessions incorporate heart rate based training to maximize efficiency. Join our popular group cycling classes for a high-energy, music-driven workout experience.";
+                    break;
+                case 'yoga':
+                    title = "YOGA & MOBILITY";
+                    description = "Enhance flexibility, mobility, and mind-body connection through our diverse yoga offerings. From calming Hatha to dynamic Vinyasa flow routines, certified instructors guide practitioners of all levels. Special workshops focus on recovery strategies to complement your strength training routine and prevent injuries.";
+                    break;
+                case 'zumba':
+                    title = "WOMEN'S ZUMBA";
+                    description = "Our high-energy Zumba classes blend dance and fitness for an exhilarating calorie-burning workout. The program combines Latin rhythms with easy-to-follow moves to create a dynamic, exciting atmosphere that makes exercise feel like celebration. No dance experience required – just move to the music and have fun while getting fit!";
+                    break;
+                case 'additional':
+                    title = "ADDITIONAL SERVICES";
+                    description = "Beyond our core offerings, we provide steam baths and saunas for post-workout recovery, sports massage therapy to relieve muscle tension, and personalized nutrition counseling. Our beginner workshops educate members on proper exercise form and program design to maximize results.";
+                    break;
+            }
+            
+            alert(title + "\n\n" + description);
+        }
+        
+        // Mobile menu toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.style.display = menu.style.display === 'block' ? 'none' : 'block';
+        }
+        
+        // Navigation link highlighting
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                document.querySelectorAll('.nav-link').forEach(navLink => {
+                    navLink.classList.remove('active');
+                });
+                this.classList.add('active');
+                scrollToSection(this.dataset.section);
+                
+                // Close mobile menu if open
+                document.getElementById('mobileMenu').style.display = 'none';
+            });
+        });
+        
+        // Membership toggle
+        document.getElementById('monthlyBtn').addEventListener('click', function() {
+            this.classList.add('bg-orange-500', 'text-white');
+            this.classList.remove('bg-gray-800');
+            document.getElementById('yearlyBtn').classList.add('bg-gray-800', 'text-white');
+            document.getElementById('yearlyBtn').classList.remove('bg-orange-500');
+        });
+        
+        document.getElementById('yearlyBtn').addEventListener('click', function() {
+            this.classList.add('bg-orange-500', 'text-white');
+            this.classList.remove('bg-gray-800');
+            document.getElementById('monthlyBtn').classList.add('bg-gray-800', 'text-white');
+            document.getElementById('monthlyBtn').classList.remove('bg-orange-500');
+        });
+        
+        // Form submissions
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert("Thank you for your message! We'll get back to you soon.");
+            this.reset();
+        });
+        
+        document.getElementById('memberForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            closeMemberForm();
+            alert("Member saved successfully!");
+        });
+        
+        document.getElementById('profileForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            closeProfileModal();
+            alert("Profile updated successfully!");
+        });
+    </script>
+</body>
+</html>
+
